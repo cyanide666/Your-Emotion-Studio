@@ -187,6 +187,13 @@ def description(story):
     import ye_fresh
     import ye_dynamic as dyn
     if dyn.is_dynamic(story.get('topic')):
+        if story['series']=='custom':
+            if story.get('custom_style')=='fiction':
+                return 'An original fictional animated story by '+yt.TARGET+': '+story['subject']+'.'
+            sid=story.get('source_id')
+            require(story.get('custom_style')=='facts' and type(sid)==int and story['topic']=='dynamic-custom-fact-'+str(sid) and
+                    story.get('source')=='https://en.wikipedia.org/?curid='+str(sid),'Invalid custom explainer source.')
+            return 'An original animated explainer by '+yt.TARGET+'. Illustration, not real footage.\nSource: '+story['source']
         if story['series']=='mother':
             return 'An original fictional animated story by '+yt.TARGET+': '+story['subject']+'.'
         sid=story.get('source_id')

@@ -30,6 +30,7 @@ window.addEventListener('hashchange',view);view();
 const links={
  intelligent:['Intelligent Autopilot V2','intelligent',[
  'Automation settings থেকে গল্পের বিভাগ, কত দিন আগ পর্যন্ত বুকিং, AI review ও manual preview বেছে নাও। 0 = আগের মতো কোনো নতুন সীমা নেই।',
+ 'Custom topic বেছে নিজের বিষয় লিখে Fictional story বা Informational explainer নির্বাচন করুন। পরের writing attempt থেকে topic কার্যকর; accepted script, local video ও schedule অপরিবর্তিত।',
  'Pause uploads চাপলে পরের ready MP4 রাখা হবে। Preview local video দেখে Approve চাইলে ব্যবহার করো। Resume uploads দিলে quality check পাসের পর আগাবে।',
  'Skip বা Regenerate করার আগে Stop করে সম্পূর্ণ থামাও। পুরনো script, audio, output ও archive রাখা হয়; শুরু হওয়া upload পরিবর্তন করা যায় না।',
  'AI review একই Codex usage ব্যবহার করে। Fact review উৎসের excerpt যাচাই করে; নিখুঁত সত্যতার নিশ্চয়তা নয়।'],
@@ -211,7 +212,7 @@ function render(s){
  if(s.worker_kind==='landscape')text('#heroTitle',s.title||'Landscape export');
  text('#heroSub',s.external?'Stop the other worker before starting here.':s.stopping?'Waiting for the current step to finish.':live?({make:'Video making only',release:'Release only',both:'Autopilot',landscape:'Landscape export'})[s.worker_kind]+' · '+step+' · '+s.times.length+' daily release'+(s.times.length===1?'':'s'):s.phase==='ready'&&s.title&&!s.rendered?'Saved audio and captions are ready for the next step.':s.phase?'A saved job is waiting. Start to continue from the last checkpoint.':'Alternate factual shorts and stories about mothers, in English.');
  ['start','make','release'].forEach(id=>$('#'+id).disabled=!!blocked||['connect','disconnect'].includes(s.analytics_task));$('#stop').disabled=!live||pending||s.stopping||down;
- text('#jobTitle',s.title||'Next English Short');text('#jobInfo',[({mother:'Mother story',country:'Country explainer'})[s.series]||'Automatic story',s.frames?(s.frames/24).toFixed(2)+' sec':''].filter(Boolean).join(' · '));
+ text('#jobTitle',s.title||'Next English Short');text('#jobInfo',[({mother:'Mother story',country:'Country explainer',custom:'Custom topic'})[s.series]||'Automatic story',s.frames?(s.frames/24).toFixed(2)+' sec':''].filter(Boolean).join(' · '));
  let jobname=({ready:'Ready',writing:'Writing',script:'Script saved',mix:'Audio',render:'Render',sending:'Uploading',accepted:'Processing',verified:'Verified'})[s.phase]||'Queue empty';
  if(s.phase==='ready'&&s.rendered)jobname='Rendered';text('#jobStatus',jobname);$('#jobStatus').className='badge '+(s.phase==='ready'?'good':'');
  const tele=s.telemetry||{frame:s.frame,total:s.frames,stage:s.phase==='render'?'rendering':'idle'};

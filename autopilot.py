@@ -98,6 +98,7 @@ def identity(script):
     item=dict(title=script['title'],edition=script.get('edition'),series=script.get('series'),
                 hook=words[0],body=key)
     if fresh.is_fresh(script.get('topic')) or dyn.is_dynamic(script.get('topic')):item['topic']=script['topic']
+    if script.get('series')=='custom':item.update(custom_topic=script['custom_topic'],custom_style=script['custom_style'])
     return item
 
 def history(data):
@@ -136,8 +137,8 @@ def inspect_project(path):
     check(path.name=='project.json' and path.parent.parent==film.TEMP,
           'Expected work/<preview>/project.json inside the current project.')
     obj=read(path)
-    check(obj.get('series') in ('country','mother') and isinstance(obj.get('edition'),str)
-          and obj['edition'],'Expected a Story Pair series preview with its edition.')
+    check(obj.get('series') in ('country','mother','custom') and isinstance(obj.get('edition'),str)
+          and obj['edition'],'Expected a story preview with its edition.')
     seq=film.schedule(obj['shots'])
     audio=film.project_path(obj['audio'])
     subs=film.project_path(obj['captions'])
@@ -155,10 +156,11 @@ def inspect_project(path):
     check(all(script.get(k)==obj.get(k) for k in ('series','edition','title','topic','source'))
           and len(script['lines'])==len(obj['shots']),'Saved story and project do not match.')
     dynamic=dyn.is_dynamic(script.get('topic'))
+    if script['series']=='custom':check(dynamic,'Custom topics require validated dynamic scenes.')
     if fresh.is_fresh(script.get('topic')) or dynamic:
-        series.validate(script,'explainer' if script['series']=='country' else 'mother',script['topic'])
+        series.validate(script,'explainer' if script['series']=='country' else script['series'],script['topic'])
     if dynamic:
-        check(all(script.get(k)==obj.get(k) for k in ('country','source_id','subject','premise','setting','conflict','resolution')),
+        check(all(script.get(k)==obj.get(k) for k in ('country','source_id','subject','premise','setting','conflict','resolution','custom_topic','custom_style')),
               'Dynamic story metadata changed.')
     for line,shot in zip(script['lines'],obj['shots']):
         speaker=cast.speaker(line)
@@ -228,7 +230,8 @@ def folder():
 def request(data,ff,*,yield_wait=False):
     job=data['job']
     if not job:
-        job={'stage':'writing','series':next_kind(),'tries':0}
+        from yeweb import intelligence as v2
+        job=v2.new_writing_job(v2.selected_kind(next_kind()))
         data['job']=job
         persist(data)
     if job['stage']=='writing':
@@ -237,16 +240,18 @@ def request(data,ff,*,yield_wait=False):
         cast.runtime()
         while True:
             stop()
+            from yeweb import intelligence as v2
+            if v2.refresh_custom_writing(job):persist(data)
             if job.get('until',0)>time.time():
                 say('STORY WAIT | Next attempt',datetime.fromtimestamp(job['until']).isoformat(' ',timespec='seconds'))
                 if yield_wait:return False
                 wait(job['until'])
             space()
-            mode='explainer' if job['series']=='country' else 'mother'
+            mode='explainer' if job['series']=='country' else job['series']
             draft=folder()
             say('STORY TYPE:',job['series'])
             try:
-                script=writer.generate(draft,ROOT,list(film.ACTIONS),mode,history(data)+job.get('rejected',[]),retry_feedback=job.get('validation_feedback'))
+                script=writer.generate(draft,ROOT,list(film.ACTIONS),mode,history(data)+job.get('rejected',[]),retry_feedback=job.get('validation_feedback'),topic=job.get('custom_topic'),style=job.get('custom_style','fiction'))
             except writer.Limited as exc:
                 job['tries']+=1
                 seconds=exc.seconds or min(3600,900*2**min(2,job['tries']-1))

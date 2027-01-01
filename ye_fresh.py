@@ -103,11 +103,11 @@ def records(root, supplied=(), skip=None):
     for p in sorted((root/'work').glob('*/story.json')):
         if p.parent==skip:continue
         x=read(p)
-        if isinstance(x,dict) and x.get('series') in ('country','mother'):
+        if isinstance(x,dict) and x.get('series') in ('country','mother','custom'):
             out.append(x)
     for p in sorted((root/'output').glob('*.json')):
         x=read(p)
-        if isinstance(x,dict) and x.get('series') in ('country','mother'):out.append(x)
+        if isinstance(x,dict) and x.get('series') in ('country','mother','custom'):out.append(x)
     return out
 
 def choose(root,mode,history,skip):

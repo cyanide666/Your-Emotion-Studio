@@ -99,7 +99,7 @@ def topic_history(book):
 
 
 def render_key(job):
-    require(job['series'] in ('mother','country') and re.fullmatch('[0-9a-f]{64}',job['digest']),
+    require(job['series'] in ('mother','country','custom') and re.fullmatch('[0-9a-f]{64}',job['digest']),
             'Invalid job identity.')
     return hashlib.sha256((PROFILE+'|'+job['digest']).encode('ascii')).hexdigest()
 
@@ -164,7 +164,7 @@ def start_job(book,q):
         ap.stop()
         ap.space()
         if not q['job']:
-            q['job']={'stage':'writing','series':next_kind(book),'tries':0}
+            q['job']=v2.new_writing_job(next_kind(book))
             ap.persist(q)
         require(q['job']['stage'] in ('writing','script','mix'),'Unexpected Autopilot job.')
         # Changing a login manually must not clear an existing usage cooldown.
@@ -215,6 +215,7 @@ def render(book,q,field='active'):
     pub.ensure_new(book,job,digest)
     row={k:job[k] for k in ('title','edition','series','hook','body','digest')}
     row.update(file=ap.relative(dest),topic=active['topic'],profile=PROFILE,sha256=digest,identity=ident)
+    if job['series']=='custom':row.update(custom_topic=job['custom_topic'],custom_style=job['custom_style'])
     saved=[m for m in q['done'] if m.get('digest')==job['digest']]
     if not saved:
         require(q['job']==job,'Queue no longer matches this video.')
@@ -386,6 +387,7 @@ def cleanup(book,q):
     receipt=dict(id=active['id'],digest=job['digest'],sha256=active['sha256'],edition=job['edition'],
                  title=job['title'],series=job['series'],topic=active['topic'],slot=stamp,
                  checked=active['checked'],processed=True,local='absent')
+    if job['series']=='custom':receipt.update(custom_topic=job['custom_topic'],custom_style=job['custom_style'])
     require(load()['active']==active,'Verification record not on disk. MP4 retained.')
     if dest.exists():
         check_local(active)

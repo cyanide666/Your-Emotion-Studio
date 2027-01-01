@@ -178,12 +178,12 @@ def local_series():
     for p in sorted((ap.ROOT/'work').glob('*/story.json')):
         try:
             s=ap.read(p)
-            if s.get('series') in ('mother','country'):projects[s.get('edition')]=s['series']
+            if s.get('series') in ('mother','country','custom'):projects[s.get('edition')]=s['series']
         except (OSError,ValueError,AttributeError,TypeError,KeyError):continue
     older=pub.load()
     for r in [*older['receipts'],*engine.load()['receipts']]:
         series=r.get('series') or projects.get(r.get('edition'))
-        if series in ('mother','country') and ID.fullmatch(str(r.get('id',''))):types[r['id']]=series
+        if series in ('mother','country','custom') and ID.fullmatch(str(r.get('id',''))):types[r['id']]=series
     return types
 
 def channel_data(access,playlist,channel):

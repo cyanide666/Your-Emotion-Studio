@@ -57,7 +57,7 @@ def failure(result):
         raise dyn.Retry('Codex connection interrupted. Waiting before retry.',300)
     raise RuntimeError('Codex returned no usable story (exit '+str(result.returncode)+'). Check connectivity and login. No automatic retry.')
 
-def dynamic_generate(folder,root,mode,history,*,retry_feedback=None):
+def dynamic_generate(folder,root,mode,history,*,retry_feedback=None,topic=None,style='fiction'):
     cli=Path(os.environ.get('APPDATA',''))/'npm'/'codex.cmd'
     codex=str(cli) if cli.is_file() else shutil.which('codex')
     if not codex:raise RuntimeError("Codex CLI not found.")
@@ -68,7 +68,7 @@ def dynamic_generate(folder,root,mode,history,*,retry_feedback=None):
     if status.returncode or b'logged in using chatgpt' not in (status.stderr+status.stdout).lower():
         raise RuntimeError('ChatGPT login was not confirmed. No script request sent.')
     past=dyn.history(root,history,folder)
-    prompt,country,docs=dyn.design_prompt(mode,past,root)
+    prompt,country,docs=dyn.design_prompt(mode,past,root,topic=topic,style=style)
     from yeweb import intelligence as v2
     prompt+=v2.learning_prompt(mode)
     from yeweb import production
@@ -94,7 +94,7 @@ def dynamic_generate(folder,root,mode,history,*,retry_feedback=None):
         if repaired:
             print(f'DRAFT CORRECTED | Setting shortened from {repaired[0]} to {repaired[1]} characters (location metadata only)',flush=True)
         raw=production.direct(raw)
-        script=dyn.accept(raw,folder,mode,country,docs,past)
+        script=dyn.accept(raw,folder,mode,country,docs,past,topic=topic,style=style)
         v2.write('production-last-director.json',{'title':script['title'],'shots':len(script['lines']),'roles':sorted({a['role'] for b in script['lines'] for a in b['scene']['actors']}),'at':time.time()})
         print('V3 DIRECTOR | New scene continuity and camera plan verified',flush=True)
 
@@ -105,9 +105,9 @@ def dynamic_generate(folder,root,mode,history,*,retry_feedback=None):
     if script.get('source'):print('SOURCE:',script['source'],flush=True)
     return script
 
-def generate(folder,root,actions,mode,history,*,retry_feedback=None):
-    if mode in ('explainer','mother'):
-        return dynamic_generate(folder,root,mode,history,retry_feedback=retry_feedback)
+def generate(folder,root,actions,mode,history,*,retry_feedback=None,topic=None,style='fiction'):
+    if mode in ('explainer','mother','custom'):
+        return dynamic_generate(folder,root,mode,history,retry_feedback=retry_feedback,topic=topic,style=style)
     topic=None
     if mode in ('explainer','mother'):
         topic,spec,past=fresh.choose(root,mode,history,folder)

@@ -7,6 +7,8 @@ import ye_youtube as yt
 
 DEFAULT={'mode':'alternate','max_days':7,'manual_review':True,'pause_upload':False,
          'ai_review':True,'learning':True,'backup':True,'auto_quarantine':True}
+DEFAULT.update(custom_topic='',custom_style='fiction')
+
 def path(name):
     from .engine import plain
     return plain(ap.DATA/name)
@@ -16,17 +18,51 @@ def write(name,obj):ap.save(path(name),obj)
 def settings():
     return validated(read('intelligent-settings.json',DEFAULT))
 def validated(value):
-    yt.require(type(value)==dict and set(value)==set(DEFAULT),'Invalid Intelligent V2 settings.')
-    yt.require(value['mode'] in ('alternate','country','mother') and type(value['max_days'])==int and 0<=value['max_days']<=365,'Choose a story mode and 0–365 days.')
+    optional={'custom_topic','custom_style'}
+    yt.require(type(value)==dict and set(DEFAULT)-optional<=set(value)<=set(DEFAULT),'Invalid Intelligent V2 settings.')
+    value=dict(DEFAULT,**value)
+    import ye_dynamic as dyn
+    try:value['custom_topic']=dyn.custom_topic(value['custom_topic'], required=value['mode']=='custom')
+    except ValueError as exc:raise yt.Problem(str(exc)) from exc
+    yt.require(value['custom_style'] in ('fiction','facts'),'Choose Fiction or Informational.')
+    yt.require(value['mode'] in ('alternate','country','mother','custom') and type(value['max_days'])==int and 0<=value['max_days']<=365,'Choose a story mode and 0–365 days.')
     yt.require(all(type(value[k])==bool for k,v in DEFAULT.items() if type(v)==bool),'Invalid on/off setting.')
     return dict(value)
-def set_settings(value):write('intelligent-settings.json',validated(value))
+def set_settings(value):
+    if isinstance(value,dict) and ('custom_topic' not in value or 'custom_style' not in value):
+        old=settings()
+        value={**{k:old[k] for k in ('custom_topic','custom_style')},**value}
+    write('intelligent-settings.json',validated(value))
 def job_token(job):
     return hashlib.sha256(json.dumps(job,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest() if job else ''
 def queue_token(book,q):
     return job_token({'active':book.get('active'),'making':book.get('making'),'pending':book.get('pending',[]),'job':q.get('job')})
 def selected_kind(original):
     mode=settings()['mode'];return original if mode=='alternate' else mode
+def new_writing_job(kind):
+    job={'stage':'writing','series':kind,'tries':0}
+    if kind=='custom':
+        cfg=settings()
+        import ye_dynamic as dyn
+        job.update(custom_topic=dyn.custom_topic(cfg['custom_topic']),custom_style=cfg['custom_style'])
+    return job
+
+def refresh_custom_writing(job):
+    """Adopt a changed custom brief before the next writing attempt only.
+    Keep pending network/quota/quality cooldowns and every accepted checkpoint.
+    """
+    if job.get('stage')!='writing':return False
+    cfg=settings()
+    if job.get('series')!='custom' and cfg['mode']!='custom':return False
+    kind=ap.next_kind() if cfg['mode']=='alternate' else cfg['mode']
+    new={'series':kind}
+    if kind=='custom':new.update(custom_topic=cfg['custom_topic'],custom_style=cfg['custom_style'])
+    if all(job.get(k)==v for k,v in new.items()):return False
+    for key in ('custom_topic','custom_style','validation_feedback','rejected','fresh_retries'):
+        job.pop(key,None)
+    job.update(new)
+    return True
+
 def archive_field(book,q):
     a=book.get('active')
     if a and a.get('phase') in ('render','ready'):return 'active'
@@ -57,7 +93,7 @@ def archive_target(book,q,action,field,expected=None,reason=''):
     if field=='making' and a and q.get('job') and q['job']!=job:
         raise yt.Problem('Production queue changed. Files retained.')
     mode=job['series'];next_mode=('mother' if mode=='country' else 'country') if action=='skip' else mode
-    next_mode=selected_kind(next_mode)
+    next_mode=selected_kind('country' if next_mode=='custom' else next_mode)
     record={k:job[k] for k in ('title','edition','series','topic','hook','body','digest','path','script','dry') if k in job}
     try:
         if job.get('script'):
@@ -70,7 +106,7 @@ def archive_target(book,q,action,field,expected=None,reason=''):
     except (OSError,KeyError,TypeError,ValueError):pass
     record.update(action=action,reason=str(reason)[:300],at=time.time(),job=job,active=a)
     entry={'id':secrets.token_hex(16),'record':record,'field':field,'old_active':a,'old_job':q.get('job'),
-           'next':{'stage':'writing','series':next_mode,'tries':0} if owns_q else q.get('job')}
+           'next':new_writing_job(next_mode) if owns_q else q.get('job')}
     yt.require(not path('intelligent-journal.json').exists(),'Earlier archive incomplete. Restart to recover.')
     write('intelligent-journal.json',entry)
     recover_archive()
@@ -191,7 +227,7 @@ def update_learning():
     except Exception:
         ap.say('V2 LEARNING | Reports unavailable; original creative rotation continues')
 def learning_prompt(mode):
-    if not settings()['learning']:return ''
+    if mode=='custom' or not settings()['learning']:return ''
     r=read('intelligent-learning.json',{})
     if time.time()-r.get('updated',0)>172800:return ''
     k='country' if mode=='explainer' else 'mother'
@@ -204,7 +240,10 @@ def learning_prompt(mode):
 def seo(story,desc):
     # Accurate category tags, no trending or misleading keyword stuffing.
     tags=['3D animation','animated shorts']
-    if story['series']=='mother':
+    if story['series']=='custom':
+        tags+=['fictional story' if story.get('custom_style')=='fiction' else 'educational animation']
+        hashes='#Shorts #Animation'
+    elif story['series']=='mother':
         tags+=['mother and child','emotional storytelling','fictional story']
         hashes='#Shorts #AnimatedStory #FamilyStory'
     else:

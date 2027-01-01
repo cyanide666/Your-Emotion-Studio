@@ -46,7 +46,7 @@ def maker(book,q):
     active=book.get('making')
     if not active:
         if not q.get('job'):
-            q['job']={'stage':'writing','series':next_kind(book,q),'tries':0};ap.persist(q)
+            q['job']=v2.new_writing_job(next_kind(book,q));ap.persist(q)
         if q['job']['stage']!='ready':
             require(q['job']['stage'] in ('writing','script','mix'),'Unexpected production stage.')
             with e.topic_history(book):

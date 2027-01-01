@@ -15,7 +15,7 @@
  const traffic=x=>({SHORTS:'Shorts feed',YT_SEARCH:'YouTube search',RELATED_VIDEO:'Suggested videos',SUBSCRIBER:'Browse features / subscribers',YT_CHANNEL:'Channel pages',EXT_URL:'External',NO_LINK_OTHER:'Direct or unknown',PLAYLIST:'Playlists',NOTIFICATION:'Notifications',END_SCREEN:'End screens',HASHTAGS:'Hashtag pages',ADVERTISING:'Advertising'})[x]||x.replaceAll('_',' ').toLowerCase();
  const age=x=>x.replace(/^age/,'').replace('65-','65–').replace('65plus','65+').replace('Under18','Under 18');
  const fState=x=>({public:'Public',scheduled:'Scheduled',private:'Private',unlisted:'Unlisted',processing:'Processing',failed:'Failed',unknown:'Unknown'})[x]||x;
- const story=x=>({country:'Country explainer',mother:'Mother story',other:'Other video'})[x]||'Other video';
+ const story=x=>({country:'Country explainer',mother:'Mother story',custom:'Custom topic',other:'Other video'})[x]||'Other video';
  function empty(target,message='No report data available.'){q(target).replaceChildren(el('p',message,'chart-empty'))}
  function bars(target,rows,key,value,formatter,label,limit=8){
   const out=q(target);out.replaceChildren();

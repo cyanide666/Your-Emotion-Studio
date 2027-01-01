@@ -60,3 +60,5 @@
 !/yeweb/static/assets/OFL.txt
 
 !/WINDOWS-SETUP.md
+
+!/tests/test_custom_topic.py

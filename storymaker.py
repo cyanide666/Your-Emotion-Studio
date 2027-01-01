@@ -139,7 +139,23 @@ def narrate(script,folder,root,ff,actions):
     if not all('wav' in b for b in script['lines']):
         voices(folder,script)
     live.emit('VOICE','ready',len(script['lines']))
-    subs=(root/'assets'/'leo.ass').read_text(encoding='utf8').split('Dialogue:')[0]
+    # The clean community download has no personal sample subtitle file.
+    template=root/'assets'/'leo.ass'
+    if template.is_file():
+        subs=template.read_text(encoding='utf8-sig').split('Dialogue:')[0]
+    else:
+        subs="""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Pop,Poppins,120,&H00FFFFFF,&H00FFFFFF,&H00201B20,&H80000000,-1,0,0,0,100,100,0,0,1,8,3,5,32,32,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
     shots=[]
     start=0
     with wave.open(str(folder/'mix.wav'),'wb') as track:
@@ -207,5 +223,5 @@ def narrate(script,folder,root,ff,actions):
             start+=n
     (folder/'words.ass').write_text(subs,encoding='utf8')
     return {'id':{'mother':'mother','country':'country'}.get(script.get('series'),'story'),'title':script['title'],'shots':shots,
-        **{k:script[k] for k in ('topic','source','series','edition','country','source_id','subject','premise','setting','conflict','resolution') if k in script},
+        **{k:script[k] for k in ('topic','source','series','edition','country','source_id','subject','premise','setting','conflict','resolution','custom_topic','custom_style') if k in script},
         'audio':(folder/'mix.wav').relative_to(root).as_posix(),'captions':(folder/'words.ass').relative_to(root).as_posix()}

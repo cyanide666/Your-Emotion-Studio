@@ -6,9 +6,10 @@
  const days=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'});
  const today=()=>{let o=Object.fromEntries(days.formatToParts(new Date()).map(a=>[a.type,a.value]));return o.year+'-'+o.month+'-'+o.day};
  let state=null,st=null,dirty=false,querying=false,operating=false,month=today().slice(0,7),lastCalendar='',previewURL=null,previewGeneration=0;
- const bindings={mode:'v2Mode',max_days:'v2Days',ai_review:'v2Ai',learning:'v2Learning',manual_review:'v2Review',auto_quarantine:'v2Quarantine',backup:'v2Backup'};
+ const bindings={mode:'v2Mode',custom_topic:'v2CustomTopic',custom_style:'v2CustomStyle',max_days:'v2Days',ai_review:'v2Ai',learning:'v2Learning',manual_review:'v2Review',auto_quarantine:'v2Quarantine',backup:'v2Backup'};
  const field=k=>q('#'+bindings[k]);
- for(let k in bindings){field(k).oninput=()=>{dirty=true;t('#v2Saved','Unsaved edits')};field(k).onchange=field(k).oninput}
+ function customFields(){const on=field('mode').value==='custom';q('#v2CustomFields').hidden=!on;field('custom_topic').disabled=!on;field('custom_style').disabled=!on;field('custom_topic').required=on;field('custom_topic').minLength=on?3:0}
+ for(let k in bindings){field(k).oninput=()=>{dirty=true;customFields();t('#v2Saved','Unsaved edits')};field(k).onchange=field(k).oninput}
  function list(target,rows,empty){let p=q(target);p.replaceChildren();if(!rows.length)p.append(el('p',empty,'small muted'));for(const [name,value] of rows){let r=el('div','','v2-kv');r.append(el('span',name),el('b',value));p.append(r)}}
  function meter(id,percentage,label){t('#'+id,label);q('#'+id+'Bar').value=percentage??0}
  function drawCalendar(){
@@ -29,7 +30,8 @@
  function changeMonth(delta){const [y,m]=month.split('-').map(Number),d=new Date(Date.UTC(y,m-1+delta,1));month=d.toISOString().slice(0,7);drawCalendar()}
  function render(s){
   st=s;let cfg=s.settings,live=state?.running||state?.external,task=state?.task;
-  if(!dirty){for(let k in bindings){let e=field(k);if(typeof cfg[k]==='boolean')e.checked=cfg[k];else e.value=String(cfg[k])}}
+  if(!dirty){for(let k in bindings){let e=field(k);if(typeof cfg[k]==='boolean')e.checked=cfg[k];else e.value=String(cfg[k]??(k==='custom_style'?'fiction':''))}}
+  customFields();
   t('#v2Phase',s.phase||'Idle');q('#v2Skip').disabled=q('#v2Regenerate').disabled=!s.can_archive||operating||!!task;
   q('#v2Emergency').disabled=!live||state?.stopping||operating;
   q('#v2Pause').disabled=operating;t('#v2Pause',cfg.pause_upload?'Resume uploads':'Pause uploads');
@@ -62,7 +64,7 @@
  async function invoke(cmd,body={}){if(operating)return;operating=true;if(st)render(st);
   try{await api(cmd,body);msg('Saved · '+cmd.replace('v2-','').replaceAll('-',' '));return true;}
   catch(e){msg(e.message);return false}finally{operating=false;await poll()}}
- q('#v2Form').onsubmit=async e=>{e.preventDefault();if(!st)return;let cfg={...st.settings};for(let k in bindings){let x=field(k);cfg[k]=typeof cfg[k]==='boolean'?x.checked:typeof cfg[k]==='number'?Number(x.value):x.value}const ok=await invoke('v2-settings',{settings:cfg});if(ok){dirty=false;t('#v2Saved','Changes apply at the next checkpoint.')}else t('#v2Saved','Settings not saved. Check the alert.')};
+ q('#v2Form').onsubmit=async e=>{e.preventDefault();if(!st)return;let cfg={...st.settings};for(let k in bindings){let x=field(k);cfg[k]=typeof cfg[k]==='boolean'?x.checked:typeof cfg[k]==='number'?Number(x.value):x.value}const ok=await invoke('v2-settings',{settings:cfg});if(ok){dirty=false;await poll();t('#v2Saved','Saved. The next writing attempt uses the selected topic.')}else t('#v2Saved','Settings not saved. Check the alert.')};
  q('#v2Pause').onclick=()=>st&&invoke('v2-settings',{settings:{...st.settings,pause_upload:!st.settings.pause_upload}});
  for(const [id,cmd] of [['v2Skip','v2-skip'],['v2Regenerate','v2-regenerate']])q('#'+id).onclick=()=>st&&confirm('Archive this job and generate a different story? All existing files stay on disk.')&&invoke(cmd,{queue_token:st.queue_token});
  q('#v2Emergency').onclick=()=>invoke('v2-emergency');
