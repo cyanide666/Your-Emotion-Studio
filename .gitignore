@@ -58,3 +58,5 @@
 !/yeweb/static/assets/*.svg
 !/yeweb/static/assets/*.ttf
 !/yeweb/static/assets/OFL.txt
+
+!/WINDOWS-SETUP.md

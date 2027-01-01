@@ -1,6 +1,8 @@
-# Your Emotion Studio — Community Edition
+﻿> **New users:** [Complete Windows Installation Guide](WINDOWS-SETUP.md)
 
-A local Windows animation studio for generating original English animated stories and producing vertical 1080 × 1920, 24 fps videos. Connect your own accounts, preview your work, and schedule approved Shorts on your own YouTube channel.
+# Your Emotion Studio â€” Community Edition
+
+A local Windows animation studio for generating original English animated stories and producing vertical 1080 Ã— 1920, 24 fps videos. Connect your own accounts, preview your work, and schedule approved Shorts on your own YouTube channel.
 
 ## Features
 - Dynamic original story and scene plans through the official Codex CLI, with local history and duplicate checks.
@@ -24,14 +26,14 @@ A local Windows animation studio for generating original English animated storie
 1. Create your own [Google Cloud project](https://console.cloud.google.com/) and [enable YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com).
 2. Configure [Google Auth Platform](https://console.cloud.google.com/auth/overview): Branding, Audience (External/Testing as appropriate; add your own account as a test user), and [Data access](https://console.cloud.google.com/auth/scopes). Select YouTube scopes `https://www.googleapis.com/auth/youtube.readonly` and `https://www.googleapis.com/auth/youtube.upload`.
 3. In [Clients](https://console.cloud.google.com/auth/clients) create a **Desktop app** OAuth client. Download its JSON privately; never commit it to GitHub.
-4. In Studio → Connections choose **Choose JSON** and select the downloaded Desktop client JSON. Sign in on Google's official consent page, selecting the configured channel. Studio checks channel title, handle and ID. Credentials stay on the local machine (Windows DPAPI for Google grants).
+4. In Studio â†’ Connections choose **Choose JSON** and select the downloaded Desktop client JSON. Sign in on Google's official consent page, selecting the configured channel. Studio checks channel title, handle and ID. Credentials stay on the local machine (Windows DPAPI for Google grants).
 5. Test with **Check connections**. To renew credentials, stop production and use **Reconnect YouTube**. Testing-mode refresh tokens can expire after seven days; see [Google OAuth documentation](https://developers.google.com/identity/protocols/oauth2#expiration).
 
 New or unaudited YouTube API projects may face private-only upload restrictions; public scheduling is subject to Google's current [quota and compliance audit requirements](https://developers.google.com/youtube/data/guides/quota_and_compliance_audits). Do not attempt to bypass channel limits, OAuth review, API restrictions or subscription usage limits.
 
 ## Produce and release
 
-1. Set Schedule → daily times → Save. Default is 06:00 in the timezone you selected at setup.
+1. Set Schedule â†’ daily times â†’ Save. Default is 06:00 in the timezone you selected at setup.
 2. Click **Start Video Making** to produce locally. Watch Live Studio and preview a completed MP4 in the local queue. 
 3. Default: manual preview approval is enabled, and the schedule buffer is seven calendar days. Release to YouTube moves ready jobs into the delivery queue; approve each preview in Intelligent Autopilot before upload. Start Autopilot coordinates both modes. You can opt into automatic releases in Intelligent Autopilot settings after testing and reviewing the policy obligations.
 4. Check [YouTube Studio](https://studio.youtube.com/) to verify processing, scheduled time, title, audience and disclosure. Upload acceptance is not proof of public publication. The public build retains local MP4 files even after verified upload.
@@ -45,7 +47,7 @@ The app does not charge per API call itself or fall back to paid API keys. Third
 
 ## Analytics, diagnostics and privacy
 
-- Analytics: enable [YouTube Analytics API](https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com) and [YouTube Reporting API](https://console.cloud.google.com/apis/library/youtubereporting.googleapis.com) in your own project, add the read-only analytics scope, and use Analytics → Connect Analytics. Reports may be delayed or unavailable.
+- Analytics: enable [YouTube Analytics API](https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com) and [YouTube Reporting API](https://console.cloud.google.com/apis/library/youtubereporting.googleapis.com) in your own project, add the read-only analytics scope, and use Analytics â†’ Connect Analytics. Reports may be delayed or unavailable.
 - `.venv\Scripts\python.exe render.py --check` checks Node/FFmpeg.
 - `.venv\Scripts\python.exe render.py --voices --no-open` verifies local Kokoro voices.
 - Live Studio/Activity shows current checkpoint, errors, queue and progress. The integrated Bengali guide contains additional help and official links.
@@ -56,3 +58,4 @@ The app does not charge per API call itself or fall back to paid API keys. Third
 This is a source distribution ready for a new repository. The maintainer must decide the license for original project code before public redistribution; no license for that code is assumed or granted by this package. Existing third-party notices are in `licenses/` and `yeweb/static/assets/OFL.txt`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Do not assume that third-party models, music or other assets are covered by a project-code license.
 
 Local smoke tests (no network access or real credentials): `python -m unittest discover -s tests -v`. The Windows-specific OAuth/DPAPI, voice model and actual publishing flows must be verified by the installer before enabling unattended release.
+
