@@ -1,0 +1,64 @@
+{
+  "title": "The Tiny Turtles That Stopped Trains in Japan",
+  "series": "country",
+  "edition": "pair-japan-v1",
+  "topic": "turtles",
+  "source": "https://goodlifeaward.env.go.jp/report/264/",
+  "lines": [
+    {
+      "speaker": "narrator",
+      "action": "turtle_close",
+      "text": "Did you know there's a country where tiny turtles stopped trains?"
+    },
+    {
+      "speaker": "narrator",
+      "action": "train_stop",
+      "text": "It happened in Nara, Japan."
+    },
+    {
+      "speaker": "narrator",
+      "action": "turtle_walk",
+      "text": "Turtles walked between the rails."
+    },
+    {
+      "speaker": "narrator",
+      "action": "track_switch",
+      "text": "Some got stuck where the tracks split."
+    },
+    {
+      "speaker": "narrator",
+      "action": "signal_red",
+      "text": "That kept the signal red."
+    },
+    {
+      "speaker": "narrator",
+      "action": "train_stop",
+      "text": "So the trains had to wait."
+    },
+    {
+      "speaker": "narrator",
+      "action": "rescue_ditch",
+      "text": "Workers dug a small ditch under the tracks."
+    },
+    {
+      "speaker": "narrator",
+      "action": "turtle_drop",
+      "text": "Turtles fell in before they reached the split."
+    },
+    {
+      "speaker": "narrator",
+      "action": "lift_turtle",
+      "text": "Workers could lift them out safely."
+    },
+    {
+      "speaker": "narrator",
+      "action": "turtle_safe",
+      "text": "In five months, they saved ten turtles."
+    },
+    {
+      "speaker": "narrator",
+      "action": "train_go",
+      "text": "And the trains got a green light."
+    }
+  ]
+}

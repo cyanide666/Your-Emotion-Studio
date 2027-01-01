@@ -1,0 +1,45 @@
+{
+  "title": "A Letter for Mom",
+  "lines": [
+    {
+      "speaker": "narrator",
+      "action": "torn_boot",
+      "text": "Rain came in through Leo's old boots."
+    },
+    {
+      "speaker": "elderly_woman",
+      "action": "say_elderly_woman",
+      "text": "Leo, you need new boots."
+    },
+    {
+      "speaker": "narrator",
+      "action": "save_coin",
+      "text": "Mom saved a coin every night."
+    },
+    {
+      "speaker": "adult_man",
+      "action": "say_adult_man",
+      "text": "Mom, where did you get the money?"
+    },
+    {
+      "speaker": "narrator",
+      "action": "gift_box",
+      "text": "She gave him a box of new boots."
+    },
+    {
+      "speaker": "elderly_woman",
+      "action": "say_elderly_woman",
+      "text": "I stopped buying my morning coffee."
+    },
+    {
+      "speaker": "narrator",
+      "action": "thank_you",
+      "text": "Years later, Mom got a letter from Leo."
+    },
+    {
+      "speaker": "adult_man",
+      "action": "say_adult_man",
+      "text": "Mom, let me buy your coffee today."
+    }
+  ]
+}

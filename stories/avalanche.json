@@ -1,0 +1,67 @@
+{
+  "title": "Why Start a Snow Slide?",
+  "topic": "avalanche",
+  "source": "https://www.canada.ca/en/department-national-defence/services/operations/military-operations/current-operations/operation-palaci.html",
+  "lines": [
+    {
+      "speaker": "narrator",
+      "action": "slide_wide",
+      "text": "Why make snow slide onto a road?"
+    },
+    {
+      "speaker": "narrator",
+      "action": "red_car",
+      "text": "To keep this little red car safe."
+    },
+    {
+      "speaker": "narrator",
+      "action": "pass_aerial",
+      "text": "This is Rogers Pass in Canada."
+    },
+    {
+      "speaker": "narrator",
+      "action": "look_up",
+      "text": "Snow can rush down this mountain."
+    },
+    {
+      "speaker": "narrator",
+      "action": "road_buried",
+      "text": "A big slide can cover the whole road."
+    },
+    {
+      "speaker": "narrator",
+      "action": "snow_check",
+      "text": "So workers check how deep the snow is."
+    },
+    {
+      "speaker": "narrator",
+      "action": "gate_down",
+      "text": "If the snow might slide, they stop the cars."
+    },
+    {
+      "speaker": "narrator",
+      "action": "red_light",
+      "text": "They stop the trains, too."
+    },
+    {
+      "speaker": "narrator",
+      "action": "slide_start",
+      "text": "Then they start a small snow slide."
+    },
+    {
+      "speaker": "narrator",
+      "action": "slide_follow",
+      "text": "This helps stop a bigger one later."
+    },
+    {
+      "speaker": "narrator",
+      "action": "plow",
+      "text": "Workers clear the snow from the road."
+    },
+    {
+      "speaker": "narrator",
+      "action": "gate_up",
+      "text": "Now the little red car can go."
+    }
+  ]
+}

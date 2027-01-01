@@ -1,0 +1,47 @@
+{
+  "title": "Why Does This Train Run Empty?",
+  "topic": "ghost-train",
+  "source": "https://www.networkrail.co.uk/rail-travel/delays-explained/snow-and-ice/",
+  "lines": [
+    {
+      "speaker": "narrator",
+      "action": "night_train",
+      "text": "This train has no passengers."
+    },
+    {
+      "speaker": "narrator",
+      "action": "empty_seats",
+      "text": "Look. Every seat is empty."
+    },
+    {
+      "speaker": "adult_woman",
+      "action": "train_windows",
+      "text": "So why is it running?"
+    },
+    {
+      "speaker": "narrator",
+      "action": "station_pass",
+      "text": "In Britain, people call it a ghost train."
+    },
+    {
+      "speaker": "narrator",
+      "action": "rail_snow",
+      "text": "Snow and ice can cover the tracks."
+    },
+    {
+      "speaker": "narrator",
+      "action": "train_wheels",
+      "text": "So some trains run empty at night."
+    },
+    {
+      "speaker": "narrator",
+      "action": "night_aerial",
+      "text": "That helps keep the tracks clear."
+    },
+    {
+      "speaker": "narrator",
+      "action": "morning_train",
+      "text": "Now your morning train can get through."
+    }
+  ]
+}

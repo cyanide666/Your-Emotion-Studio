@@ -1,0 +1,67 @@
+{
+  "title": "The Coin Mom Never Spent",
+  "series": "mother",
+  "edition": "pair-sunday-v1",
+  "lines": [
+    {
+      "speaker": "narrator",
+      "action": "kept_coin",
+      "text": "Mom kept one coin for twenty years."
+    },
+    {
+      "speaker": "adult_man",
+      "action": "say_adult_man",
+      "text": "Why did you keep it, Mom?"
+    },
+    {
+      "speaker": "elderly_woman",
+      "action": "say_elderly_woman",
+      "text": "You gave it to me when you were six."
+    },
+    {
+      "speaker": "narrator",
+      "action": "thank_you",
+      "text": "She handed him an old note."
+    },
+    {
+      "speaker": "narrator",
+      "action": "child_note",
+      "text": "He read it out loud."
+    },
+    {
+      "speaker": "adult_man",
+      "action": "say_adult_man",
+      "text": "Mom, can I buy one Sunday with you?"
+    },
+    {
+      "speaker": "elderly_woman",
+      "action": "say_elderly_woman",
+      "text": "I worked every Sunday back then."
+    },
+    {
+      "speaker": "narrator",
+      "action": "mother_worries",
+      "text": "Now her son worked every Sunday."
+    },
+    {
+      "speaker": "narrator",
+      "action": "hands_close",
+      "text": "She reached for his hand."
+    },
+    {
+      "speaker": "elderly_woman",
+      "action": "say_elderly_woman",
+      "text": "Can I buy one Sunday with you?"
+    },
+    {
+      "speaker": "adult_man",
+      "action": "say_adult_man",
+      "text": "Keep it, Mom. Sundays are ours now."
+    },
+    {
+      "speaker": "narrator",
+      "action": "together",
+      "text": "That Sunday, they talked until midnight."
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Emotion · Intelligent Studio V4</title><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/studio.css">
+</head><body>
+<header><div class="wrap head"><a class="brand" href="#home"><img src="/assets/mark.svg" alt="">Your Emotion <b>STUDIO V4</b></a>
+<nav id="nav"><a href="#home" data-i="home">Overview</a><a href="#live" data-i="film">Live Studio</a><a href="#schedule" data-i="calendar">Schedule</a><a href="#accounts" data-i="link">Connections</a><a href="#activity" data-i="pulse">Activity</a><a href="#analytics" data-i="chart">Analytics</a><a href="#intelligent" data-i="gear">Intelligent V2</a><a href="#production" data-i="film">Production Lab</a><a href="#optimizer">PC Optimizer</a></nav>
+<a class="manual" href="/Your-Emotion-Manual-BN.html" rel="noopener" target="_blank" data-i="book">বাংলা গাইড <i data-icon="external"></i></a></div></header>
+<main class="wrap">
+<div class="pageTitle"><div><div class="crumb"><i data-icon="yt"></i> __CHANNEL_HANDLE__</div><h1 id="heading">Studio overview</h1></div><div class="time"><div id="clock"></div><span id="date"></span> · Asia/Dhaka</div></div>
+<div role="status" id="alert" hidden></div>
+<section id="home" class="view">
+<div class="hero"><div class="heroContent">
+<div class="status" id="banner">Connecting</div><h2 id="heroTitle">Your next Short</h2>
+<p id="heroSub">Checking your local queue…</p>
+<div class="startRow modes-start"><button type="button" class="start" id="make" disabled data-i="film">Start Video Making</button><button type="button" class="outline" id="release" disabled data-i="yt">Release to YouTube</button><button type="button" class="outline" id="start" disabled data-i="play">Start Autopilot</button><button type="button" class="outline" id="stop" disabled data-i="stop">Stop</button></div>
+<div class="warn" id="modeHelp">Make only saves locally · Release only schedules saved videos · Autopilot does both.</div>
+</div></div>
+<div class="tiles">
+<article class="panel"><div class="paneltop"><h3 data-i="film">Production</h3><button class="info" data-help="production" aria-label="About production">i</button></div>
+<div class="job"><div class="poster"></div><div><b id="jobTitle">Loading…</b><p id="jobInfo"></p><span class="badge" id="jobStatus">Local</span><button class="soft current-play" type="button" id="playCurrent" hidden data-i="play">Play</button></div></div>
+<div id="progress" hidden><div class="row"><span id="frame"></span><b id="percent"></b></div><progress max="100"></progress><div class="small" id="progressHint"></div></div>
+<div class="line small"><span>Full HD · 1080 × 1920</span><span>24 fps</span></div></article>
+<article class="panel"><div class="paneltop"><h3 data-i="calendar">Next release</h3><button class="info" data-help="schedule" aria-label="About scheduling">i</button></div>
+<strong class="slot" id="soon">—</strong><div id="soonDay" class="muted"></div><div class="slotNote muted" id="soonNote"></div>
+<div class="line"><a href="#schedule" data-i="edit">Edit schedule</a><span class="small" id="perday"></span></div></article>
+<article class="panel"><div class="paneltop"><h3 data-i="link">Connections</h3><button class="info" data-help="accounts" aria-label="About connections">i</button></div>
+<div class="con"><b data-i="star">ChatGPT</b><span class="badge chatState">Unchecked</span></div>
+<div class="con"><b data-i="yt">YouTube</b><span class="badge ytState">Unchecked</span></div>
+<div class="line"><a href="#accounts" data-i="gear">Manage accounts</a></div></article>
+</div>
+<article class="panel local-queue"><div class="paneltop"><div><h3 data-i="film">Local video queue <span class="badge good" id="localCount">0 ready</span></h3><p class="small" id="localStorage">Completed 1080p Shorts awaiting release</p></div><button class="soft" id="openOutput" data-i="external">Open output folder</button></div><p id="releaseWait" class="queue-wait" hidden></p><div id="localItems" class="queue-items"></div><div id="queuePaging" class="media-paging" hidden><button class="soft" id="queuePrev" type="button">Previous</button><span id="queuePage"></span><button class="soft" id="queueNext" type="button">Next</button></div><p class="small" id="localQueueNote">Videos stay here until YouTube processing and the scheduled time are verified.</p><details id="savedVideos" class="saved-videos"><summary>Other saved videos <span id="savedCount" class="badge">0</span></summary><div id="savedItems" class="queue-items"></div><div id="savedPaging" class="media-paging" hidden><button class="soft" id="savedPrev" type="button">Previous</button><span id="savedPage"></span><button class="soft" id="savedNext" type="button">Next</button></div></details></article>
+<article class="panel live-panel"><div class="paneltop"><div><h3 data-i="pulse">Live render monitor</h3><p class="small" id="livePhase">Waiting for production</p></div><a class="soft" href="#live">Live Studio ↗</a></div><div class="live-grid"><div><span>Frames rendered</span><strong id="liveFrames">—</strong><small id="liveShot">—</small></div><div><span>Est. remaining</span><strong id="liveETA">—</strong><small id="liveEstimate">Calculated during render</small></div><div><span>Render speed</span><strong id="liveFPS">—</strong><small>Frames / second</small></div><div><span>Elapsed render time</span><strong id="liveElapsed">—</strong><small id="liveCached">0 reused frames</small></div></div><progress id="liveBar" max="100" value="0" aria-label="Render progress"></progress><p class="small" id="liveNote"></p></article>
+<div class="totals-grid"><article class="panel metric"><span>Verified Autopilot uploads</span><strong id="verifiedCount">—</strong><small id="pendingCount">Receipts saved locally</small></article><article class="panel metric"><span>Channel uploads</span><strong id="channelCount">—</strong><small id="channelCountNote">Last YouTube scan · includes manual uploads</small></article><article class="panel metric"><span>Performance</span><strong id="homeViews">—</strong><small>Channel lifetime views</small><a class="ext" href="#analytics">Open Analytics ↗</a></article></div>
+<article class="panel list"><div class="paneltop"><h3 data-i="history">Recent activity</h3><a href="#activity">View all ↗</a></div><div id="recent"></div></article>
+</section>
+<section id="live" class="view" hidden>
+<div class="live-toolbar panel"><div><h2 id="lsPhase">Waiting for production</h2><p class="small" id="lsMode">Select a production mode on Overview.</p></div><a class="soft" href="#home" data-i="home">Production controls</a></div>
+<div class="ls-layout">
+<article class="panel ls-preview-panel"><div class="paneltop"><div><h3>Live frame preview</h3><p class="small" id="lsPreviewState">Preview is off</p></div><label class="ls-switch"><input type="checkbox" id="lsPreview" checked> Frame preview</label></div>
+<div class="ls-screen"><img id="lsFrame" alt="Latest captured frame from the current 1080p render" hidden><div id="lsFrameEmpty"><i data-icon="film"></i><b>Waiting for a rendered frame</b><span>Only existing frames are sampled.</span></div><span class="ls-frame-tag" id="lsFrameTag" hidden></span></div>
+<div class="ls-preview-info"><span>360 × 640 preview</span><span>1080 × 1920 final · 24 FPS</span></div>
+<div class="ls-metrics"><div><span>Frames</span><strong id="lsFrames">—</strong></div><div><span>Speed</span><strong id="lsFPS">—</strong></div><div><span>ETA</span><strong id="lsETA">—</strong></div></div><progress id="lsProgress" max="100" value="0" aria-label="Render progress"></progress>
+<p id="lsFrameNote" class="small">Preview checks every 5 seconds while this tab is visible. No additional render.</p></article>
+<div class="ls-side"><article class="panel ls-script"><div class="paneltop"><div><h3>Script &amp; scene plan</h3><p id="lsWriter" class="small">Waiting for a story</p></div><span class="badge" id="lsScriptCount">0 lines</span></div><h4 id="lsScriptTitle"></h4><p id="lsCheckpoint" class="queue-wait" hidden></p><div id="lsScriptLines" class="ls-script-lines"></div><p class="small">Live writer status; dialogue appears once the story is validated.</p></article>
+<article class="panel"><div class="paneltop"><h3>Voice &amp; lip sync</h3><span class="badge" id="lsVoiceName">Waiting</span></div><div class="ls-voice-row"><span>Voice clips</span><b id="lsVoiceReady">—</b></div><progress id="lsVoiceBar" max="100" value="0"></progress><div class="ls-voice-row"><span>Dialogue timing &amp; lip sync</span><b id="lsVoiceTiming">—</b></div><progress id="lsTimingBar" max="100" value="0"></progress></article>
+<article class="panel"><div class="paneltop"><h3>YouTube delivery</h3><span class="badge" id="lsUploadState">Idle</span></div><div class="ls-voice-row"><span id="lsUploadBytes">Confirmed bytes</span><b id="lsUploadPercent">—</b></div><progress id="lsUploadBar" max="100" value="0"></progress><p class="small" id="lsUploadNote">Progress reflects confirmed server offsets, not estimated transfer speed.</p></article></div></div>
+<div class="ls-bottom"><article class="panel"><div class="paneltop"><h3>PC resources</h3><span class="badge">Adaptive preview</span></div><div class="ls-resources"><div><span>CPU usage</span><strong id="lsCPU">—</strong></div><div><span>Available RAM</span><strong id="lsRAM">—</strong></div></div><p class="small" id="lsResourceNote">Automatically suspends preview at sustained high CPU usage or low free RAM; final quality is unchanged.</p></article><article class="panel"><div class="paneltop"><h3>Recent live stages</h3><a href="#activity">Full log ↗</a></div><div id="lsEvents" class="ls-events"></div></article></div>
+</section>
+<section class="view" id="schedule" hidden>
+<div class="split">
+<article class="panel roomy"><div class="paneltop"><h3 data-i="calendar">Daily publishing times <button class="info" data-help="schedule" aria-label="Schedule details">i</button></h3><span class="badge">Asia/Dhaka</span></div>
+<p>Choose 1–4 different times every day. All times use the configured time zone. Check AM/PM if shown.</p>
+<form id="slotForm"><div id="inputs"></div>
+<button type="button" id="add" class="soft" data-i="plus">Add time</button>
+<div class="formbar"><button class="primary" id="save" type="submit" data-i="check">Save schedule</button><button type="button" class="text" id="reset">Undo edits</button></div><div id="validation" role="alert"></div></form>
+<div class="callout">Changes apply to future uploads. Manage already scheduled videos in <a target="_blank" rel="noopener" href="https://studio.youtube.com/">YouTube Studio ↗</a>.</div>
+</article>
+<article class="panel roomy"><div class="paneltop"><h3 data-i="clock">Upcoming slots</h3><button class="square" data-action="check" title="Refresh YouTube schedule" aria-label="Refresh YouTube schedule" data-i="refresh"></button></div><p id="syncStatus"></p><div id="upcoming"></div><div class="muted small">Tentative until YouTube confirms each release. Includes a 30-minute upload buffer.</div></article>
+</div>
+<article class="panel list"><div class="paneltop"><h3 data-i="yt">Verified uploads</h3><span class="badge total"></span></div><div class="history"></div></article>
+</section>
+<section class="view" id="accounts" hidden>
+<div class="hintbar"><div><strong id="accountTask">Connected services</strong><p id="accountMessage">Stop production before changing a login.</p></div><button class="soft" data-action="check" data-i="refresh">Check connections</button></div>
+<div class="trio">
+<article class="panel roomy"><div class="row"><span class="tokenLogo" data-i="star"></span><span class="badge chatState"></span></div>
+<h3>ChatGPT / Codex <button class="info" data-help="chat" aria-label="ChatGPT login instructions">i</button></h3><p>Write new stories using your ChatGPT login. Plan and quota are checked by OpenAI.</p>
+<div class="summary" id="profile"></div>
+<button class="primary" data-action="chat" data-i="user">Sign in / Switch</button>
+<button class="text" id="default" data-action="default">Use Windows CLI login</button>
+<button class="text" id="logout" data-action="logout">Sign out of Studio login</button>
+<a class="ext" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT settings ↗</a></article>
+<article class="panel roomy"><div class="row"><span class="tokenLogo" data-i="yt"></span><span class="badge ytState"></span></div>
+<h3>YouTube channel <button class="info" data-help="youtube" aria-label="Google access instructions">i</button></h3><p>Renew Google access to check your channel and schedule new uploads.</p><div class="summary">__CHANNEL_HANDLE__</div>
+<button class="primary" data-action="youtube" data-i="link">Reconnect YouTube</button>
+<a class="ext" href="https://studio.youtube.com/" rel="noopener" target="_blank">Open YouTube Studio ↗</a>
+<a class="ext" href="https://myaccount.google.com/connections" rel="noopener" target="_blank">Review Google access ↗</a></article>
+<article class="panel roomy"><div class="row"><span class="tokenLogo" data-i="cloud"></span><span class="badge" id="clientProfile">Desktop app</span></div>
+<h3>Google OAuth client <button class="info" data-help="client" aria-label="Google Cloud setup">i</button></h3>
+<p>Connect or replace a Desktop client with a JSON file from your Google Cloud project.</p>
+<div class="summary">YouTube Data API v3</div><button class="primary" data-action="client" data-i="folder">Choose JSON</button>
+<a class="ext" href="https://console.cloud.google.com/auth/clients" rel="noopener" target="_blank">Manage OAuth clients ↗</a>
+<a class="ext" href="https://console.cloud.google.com/auth/audience" rel="noopener" target="_blank">Manage test users ↗</a></article>
+</div><div class="callout">Sign in only on official OpenAI and Google pages. Your passwords and tokens are never requested in this dashboard.</div>
+</section>
+<section class="view" id="activity" hidden><div class="split">
+<article class="panel roomy"><div class="paneltop"><h3 data-i="pulse">Live session log</h3><span class="badge" id="logState"></span><button class="soft" id="saveLog">Save log</button></div><div class="activity-progress"><div class="row"><b id="activityFrame">No active render</b><span class="small" id="activityETA">—</span></div><progress id="activityBar" value="0" max="100"></progress><div class="small" id="activitySpeed"></div></div><div id="events"></div></article>
+<article class="panel roomy"><div class="paneltop"><h3 data-i="film">Upload history</h3><span class="badge total"></span></div><div class="history"></div></article>
+</div></section>
+<section class="view" id="intelligent" hidden>
+<div class="v2-top"><div><h2>Intelligent Autopilot</h2><p class="small">Control quality, production, learning and recovery from one place.</p></div><span class="badge good">V2 · Local</span></div>
+<div class="v2-grid">
+<article class="panel roomy"><div class="paneltop"><h3>Production controls <button class="info" data-help="intelligent" aria-label="V2 instructions">i</button></h3><span class="badge" id="v2Phase">—</span></div>
+<div class="v2-actions"><button id="v2Skip" class="soft">Skip current story</button><button id="v2Regenerate" class="soft">Regenerate story</button><button id="v2Emergency" class="danger-btn">Emergency stop</button></div><p class="small">Stop production before skipping. Started uploads cannot be discarded. Emergency stop interrupts the current rendering shot when possible; network transfers stay journaled.</p>
+<div class="v2-line"><button id="v2Pause" class="primary">Pause uploads</button><span class="small" id="v2Hold">Automatic publishing</span></div>
+<div class="v2-line"><button id="v2Preview" class="soft" disabled>Preview local video</button><button id="v2Approve" class="primary" disabled>Approve preview</button></div><p class="small" id="v2PreviewHint">Enable review or pause uploads before rendering to hold a finished MP4.</p>
+</article>
+<article class="panel roomy"><div class="paneltop"><h3>Automation settings <button class="info" data-help="intelligent" aria-label="Automation help">i</button></h3><span class="badge">Saved locally</span></div>
+<form id="v2Form">
+<label class="v2-field">Story category<select id="v2Mode"><option value="alternate">Alternate country + mother</option><option value="country">Informational country stories</option><option value="mother">Emotional mother stories</option></select></label>
+<label class="v2-field">Maximum scheduled calendar days <input type="number" id="v2Days" min="0" max="365" step="1" required value="0"><span class="small">0 = no added limit (your existing schedule stays unchanged). Already scheduled videos remain untouched.</span></label>
+<label class="v2-toggle"><input type="checkbox" id="v2Ai" checked> AI visual inspection <span class="small">Uses existing Codex allowance</span></label>
+<label class="v2-toggle"><input type="checkbox" id="v2Learning" checked> Performance learning <span class="small">Read-only Analytics</span></label>
+<label class="v2-toggle"><input type="checkbox" id="v2Review"> Require manual video approval</label>
+<label class="v2-toggle"><input type="checkbox" id="v2Quarantine" checked> Archive failed quality checks and try another story</label>
+<label class="v2-toggle"><input type="checkbox" id="v2Backup" checked> Automatic daily database snapshot</label>
+<div class="formbar"><button class="primary" id="v2Save" type="submit">Save settings</button><span class="small" id="v2Saved">Changes apply at checkpoints.</span></div>
+</form></article>
+<article class="panel roomy"><div class="paneltop"><h3>Quality inspector</h3><span class="badge" id="v2Quality">Pending</span></div><div class="v2-summary" id="v2QualityRows"></div><p class="small">Fact review evaluates source evidence, not guaranteed truth. Visual review samples one still per shot; audio levels and lip timing are checked locally.</p><div class="line"><span>Archived / skipped jobs</span><b id="v2ArchiveCount">0</b></div><div id="v2Archive" class="v2-feed"></div></article>
+<article class="panel roomy"><div class="paneltop"><h3>Learning from your channel</h3><a href="#analytics">Analytics ↗</a></div><p class="small" id="v2LearnNote">Connect read-only Analytics to enable automatic learning.</p><div class="v2-summary" id="v2LearnRows"></div><p class="small">At least three eligible published videos per category are needed. Uses views and retention; keeps your selected story rotation and avoids repeating plots.</p></article>
+<article class="panel roomy"><div class="paneltop"><h3>System resources</h3><span class="badge">This PC</span></div><div class="v2-meters">
+<div><div class="row"><span>CPU</span><b id="v2Cpu">—</b></div><progress id="v2CpuBar" max="100" value="0"></progress></div>
+<div><div class="row"><span>RAM</span><b id="v2Ram">—</b></div><progress id="v2RamBar" max="100" value="0"></progress></div>
+<div><div class="row"><span>GPU busiest engine</span><b id="v2Gpu">—</b></div><progress id="v2GpuBar" max="100" value="0"></progress></div>
+<div><div class="row"><span>Project drive free</span><b id="v2Disk">—</b></div><progress id="v2DiskBar" max="100" value="0"></progress></div>
+</div><p class="small">GPU may be unavailable if Windows performance counters are not supported. Frame speed is on Overview.</p></article>
+<article class="panel roomy"><div class="paneltop"><h3>Recovery &amp; backup</h3><button class="info" data-help="recovery" aria-label="Recovery instructions">i</button></div><div class="v2-summary" id="v2BackupStatus">No daily snapshot yet.</div><button id="v2BackupNow" class="soft">Save today's snapshot</button><p class="small">Includes queues, receipts, times and V2 controls. Never includes OAuth credentials or videos. Stops on an ambiguous upload to avoid duplicates.</p><div class="line"><span>Retry mode</span><b>Checkpoint recovery</b></div></article>
+</div>
+<article class="panel roomy v2-calendar"><div class="paneltop"><div><h3>Release calendar</h3><p id="v2CalendarUpdated" class="small">Local receipts until the channel is checked.</p></div><div class="v2-cal-controls"><button id="v2CalPrev" class="soft" aria-label="Previous month">‹</button><strong id="v2Month">—</strong><button id="v2CalNext" class="soft" aria-label="Next month">›</button></div></div><div class="v2-days" id="v2Calendar"></div><div class="v2-legend"><span><i class="dot scheduled"></i> Scheduled</span><span><i class="dot public"></i> Public</span><span><i class="dot recorded"></i> Local record; verify in Studio</span></div></article>
+<article class="panel roomy"><div class="paneltop"><h3>Notification center</h3><button class="info" data-help="telegram" aria-label="Telegram setup">i</button></div><div class="v2-notify"><div><p class="small">Recent upload, quality, recovery and account alerts. Saved locally even after restarting Studio.</p><div id="v2Notifications" class="v2-feed"></div></div><div class="telegram"><h3>Telegram alerts <span class="badge" id="v2TelegramBadge">Optional</span></h3><p class="small">Only outgoing alerts to your selected chat, never commands from Telegram.</p><form id="v2TelegramForm"><label class="v2-field">Bot token<input id="v2TelegramToken" type="password" autocomplete="off" required></label><label class="v2-field">Numeric chat ID<input id="v2TelegramChat" autocomplete="off" required placeholder="123456789"></label><button class="primary" id="v2TelegramConnect" type="submit">Connect &amp; test</button><button class="soft" id="v2TelegramDisconnect" type="button">Disconnect</button></form><p id="v2TelegramNote" class="small"></p><a class="ext" href="https://t.me/BotFather" target="_blank" rel="noopener">Official BotFather ↗</a></div></div></article>
+</section>
+<dialog id="v2PreviewDialog" class="v2-preview"><div class="paneltop"><h3>Local preview · 1080p</h3><button id="v2PreviewClose" class="soft">Close</button></div><p id="v2VideoNote" class="small">Loading local file…</p><video id="v2Video" controls preload="metadata" playsinline></video></dialog>
+<section class="view" id="analytics" hidden>
+<div class="analytics-toolbar">
+  <div><h2>Channel performance</h2><p class="muted" id="analyticsDate">Connect or refresh to load your channel's real statistics.</p></div>
+  <div class="tools-row"><label for="range" class="sr-only">Date range</label><select id="range"><option value="7">Last 7 days</option><option value="28" selected>Last 28 days</option><option value="90">Last 90 days</option></select><button class="soft" id="refreshAnalytics" data-i="refresh">Refresh</button></div>
+</div>
+<article class="panel analytics-connect">
+ <div><h3>Analytics &amp; Reach <button class="info" data-help="analytics" aria-label="Analytics permissions and setup">i</button> <span class="badge" id="analyticsGrant">Not connected</span></h3><p id="analyticsMessage" class="muted small">Basic lifetime statistics use the existing YouTube connection. Connect Analytics for date-range reports.</p><p id="analyticsError" role="status" class="error-text" hidden></p></div>
+ <div class="tools-row"><button class="primary" id="connectAnalytics" data-i="link">Connect Analytics</button><button class="soft" id="disconnectAnalytics" hidden>Remove local access</button></div>
+ <div class="setupLinks"><a href="https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com" target="_blank" rel="noopener">Enable Analytics API ↗</a><a href="https://console.cloud.google.com/apis/library/youtubereporting.googleapis.com" target="_blank" rel="noopener">Enable Reporting API ↗</a><a href="https://console.cloud.google.com/auth/scopes" target="_blank" rel="noopener">OAuth permissions ↗</a><a href="https://studio.youtube.com/" target="_blank" rel="noopener">YouTube Studio ↗</a></div>
+</article>
+<div id="analyticsEmpty" class="panel empty analytics-empty"><h3>No channel data loaded</h3><p>Refresh to see the live channel inventory and lifetime views. Date-range charts require Analytics consent.</p></div>
+<div id="analyticsContent" hidden>
+  <div class="analytics-kpis">
+    <article class="panel metric"><span>Channel uploads</span><strong id="aUploads">—</strong><small id="aUploadsNote">Current channel inventory</small></article>
+    <article class="panel metric"><span>Lifetime views</span><strong id="aLifetime">—</strong><small>YouTube channel total</small></article>
+    <article class="panel metric"><span>Subscribers</span><strong id="aSubs">—</strong><small>Current reported count</small></article>
+    <article class="panel metric"><span>Scheduled</span><strong id="aScheduled">—</strong><small>Private with release date</small></article>
+  </div>
+  <div class="analytics-kpis period-kpis">
+    <article class="panel metric"><span>Views · selected period</span><strong id="aViews">—</strong><small id="aEngaged">Engaged views —</small></article>
+    <article class="panel metric"><span>Watch time</span><strong id="aHours">—</strong><small>Hours · selected period</small></article>
+    <article class="panel metric"><span>Average viewed</span><strong id="aAvg">—</strong><small id="aDuration">Average watch duration —</small></article>
+    <article class="panel metric"><span>Net subscribers</span><strong id="aNet">—</strong><small id="aChanges">Gained / lost —</small></article>
+  </div>
+  <div class="analytics-grid">
+    <article class="panel chart-card"><div class="paneltop"><div><h3>Views over time</h3><p class="small">Daily data available from YouTube</p></div><select id="trendMetric" aria-label="Chart metric"><option value="views">Views</option><option value="engagedViews">Engaged views</option><option value="estimatedMinutesWatched">Watch minutes</option><option value="subscribersGained">Subscribers gained</option></select></div><div id="trendChart" class="chart"></div></article>
+    <article class="panel"><div class="paneltop"><h3>Top content</h3><span class="badge" id="topLabel">Lifetime</span></div><div id="topContent" class="bars"></div></article>
+  </div>
+  <article class="panel reach-card"><div class="paneltop"><div><h3>Thumbnail reach</h3><p class="small">Impressions and click-through rate from daily bulk reports.</p></div><button class="soft" id="enableReach" data-i="check">Enable reach reports</button></div><div id="reachStatus" class="small muted"></div><div class="reach-stats"><div><span>Listed-video impressions</span><strong id="aImpressions">—</strong></div><div><span>Weighted CTR</span><strong id="aCTR">—</strong></div><div><span>Days of coverage</span><strong id="aCoverage">—</strong></div></div><p class="small">Thumbnail impressions are not unique viewers or Shorts-feed swipes. New reports are delayed; missing days are not counted as zero.</p></article>
+  <div class="analytics-grid audience-grid">
+    <article class="panel"><div class="paneltop"><h3>Top countries</h3></div><div id="countryBars" class="bars"></div></article>
+    <article class="panel"><div class="paneltop"><h3>Traffic sources</h3></div><div id="trafficBars" class="bars"></div></article>
+    <article class="panel"><div class="paneltop"><h3>Viewer age groups</h3></div><div id="ageBars" class="bars"></div><p class="small">Reported audience percentages, not unique people.</p></article>
+    <article class="panel"><div class="paneltop"><h3>Gender distribution</h3></div><div id="genderBars" class="bars"></div></article>
+  </div>
+  <article class="panel findings"><div class="paneltop"><div><h3>Content comparison</h3><p class="small">Mother vs country stories matched from your saved Autopilot receipts.</p></div></div><div id="seriesCompare" class="compare-grid"></div><div id="analysisNotes" class="notes"></div></article>
+  <article class="panel video-panel">
+    <div class="paneltop"><div><h3>All videos</h3><p class="small" id="tableInfo">Lifetime counts and selected-period reports</p></div><button class="soft" id="exportCsv" data-i="folder">Export CSV</button></div>
+    <div class="table-controls"><label class="sr-only" for="videoSearch">Search videos</label><input id="videoSearch" type="search" placeholder="Search video title…"><select id="visibilityFilter" aria-label="Visibility"><option value="">All visibility</option><option value="public">Public</option><option value="scheduled">Scheduled</option><option value="private">Private</option><option value="unlisted">Unlisted</option><option value="processing">Processing</option><option value="failed">Failed</option></select><select id="seriesFilter" aria-label="Story type"><option value="">All stories</option><option value="mother">Mother</option><option value="country">Country</option><option value="other">Other</option></select><select id="videoSort" aria-label="Sort by"><option value="views">Lifetime views ↓</option><option value="period.views">Period views ↓</option><option value="period.engagedViews">Engaged views ↓</option><option value="period.averageViewPercentage">Avg. viewed ↓</option><option value="reach.impressions">Impressions ↓</option><option value="reach.ctr">CTR ↓</option><option value="likes">Likes ↓</option><option value="published">Newest first</option></select></div>
+    <div class="table-scroll"><table><thead><tr><th>Video</th><th>Visibility</th><th>Lifetime views</th><th>Period views</th><th>Engaged</th><th>Likes<br><small>Lifetime</small></th><th>Comments<br><small>Lifetime</small></th><th>Avg. viewed</th><th>Watch hours</th><th>Impressions</th><th>CTR</th><th>Subs gained</th></tr></thead><tbody id="videoRows"></tbody></table></div>
+    <div class="pagination"><span class="muted small" id="tableCount"></span><div class="tools-row"><button class="soft" id="prevPage">Previous</button><button class="soft" id="nextPage">Next</button></div></div>
+    <p class="small">Date-range metrics are available for up to 200 top videos in each selected report. An em dash means absent or unavailable, not zero. Public totals and reporting dates may differ.</p>
+  </article>
+</div>
+</section>
+<dialog id="videoDetail"><div class="paneltop"><div><h3 id="detailTitle">Video analytics</h3><p class="small" id="detailDate"></p></div><button id="closeDetail" class="square" data-i="close" aria-label="Close video analytics"></button></div>
+<div id="detailState" class="muted small"></div><div id="detailMetrics" class="detail-metrics"></div><h3>Audience retention</h3><div id="retentionChart" class="chart"></div><p class="small">Watch ratio can exceed 100% when sections are replayed.</p><h3>Daily views</h3><div id="detailTrend" class="chart"></div><div class="analytics-grid"><div><h3>Traffic sources</h3><div id="detailTraffic" class="bars"></div></div><div><h3>Top countries</h3><div id="detailCountries" class="bars"></div></div></div><a id="detailStudio" target="_blank" rel="noopener" class="ext">Open video in YouTube Studio ↗</a>
+</dialog>
+<footer><span id="disk" data-i="drive">Project storage</span><span>General audience · Disclosure by content type</span><a href="/Your-Emotion-Manual-BN.html#trouble" target="_blank" rel="noopener">Troubleshooting ↗</a></footer>
+
+<dialog id="guide"><div class="paneltop"><h3 id="guideTitle"></h3><button id="close" class="square" aria-label="Close instructions" data-i="close"></button></div><div lang="bn" id="details"></div><a class="read" target="_blank" rel="noopener" id="guideLink">ছবিসহ বিস্তারিত নির্দেশিকা ↗</a></dialog>
+<section class="view" id="production" hidden>
+<div class="v2-top"><div><h2>Production Lab</h2><p class="small">Creative controls, rights and long-form export.</p></div><a class="soft" href="/Your-Emotion-Manual-BN.html#production-v3" target="_blank" rel="noopener">বাংলা গাইড ↗</a></div>
+<div class="v2-grid">
+<article class="panel roomy"><div class="paneltop"><h3>Story &amp; scene director</h3><a href="/Your-Emotion-Manual-BN.html#director-v3" target="_blank" aria-label="Director help">ⓘ</a></div>
+<form id="v3Settings">
+<label class="v2-toggle"><input id="v3Continuity" type="checkbox"> Character consistency</label>
+<label class="v2-toggle"><input id="v3Cinema" type="checkbox"> Cinematic shot direction</label>
+<label class="v2-toggle"><input id="v3Hooks" type="checkbox"> Specific opening hook</label>
+<label class="v2-toggle"><input id="v3Foley" type="checkbox"> Scene-synced Foley effects</label>
+<label class="v2-toggle"><input id="v3AiMusic" type="checkbox" disabled> AI-generated background music (not included in public release) <a href="/Your-Emotion-Manual-BN.html#ai-disclosure" target="_blank" rel="noopener" aria-label="AI music and disclosure help">ⓘ</a></label>
+<p class="small">New Shorts use voices and local Foley. Obviously fictional cartoons may not require disclosure; realistic altered or synthetic content must be disclosed. Review before uploading.</p>
+<label class="v2-toggle"><input id="v3Trends" type="checkbox"> Use public chart signals</label>
+<label class="v2-field">Chart region<select id="v3Region"><option value="US">United States</option><option value="BD">Bangladesh</option><option value="PH">Philippines</option><option value="IN">India</option><option value="GB">United Kingdom</option><option value="CA">Canada</option></select></label>
+<label class="v2-field">Local rendering<select id="v3Performance"><option value="quiet">Quiet · lower CPU load</option><option value="balanced">Balanced · recommended</option><option value="fast">Fast · more CPU workers</option></select></label>
+<label class="v2-toggle"><input id="v3Strict" type="checkbox"> Hold unsent uploads for undocumented asset rights</label>
+<div class="formbar"><button class="primary" type="submit">Save settings</button><span class="small">Future drafts and unsent uploads only.</span></div></form>
+<div class="v2-summary" id="v3Director"></div><div class="v2-summary" id="v3FoleyStatus"></div>
+</article>
+<article class="panel roomy"><div class="paneltop"><h3>Render &amp; restart</h3><a href="/Your-Emotion-Manual-BN.html#startup-v3" target="_blank">ⓘ</a></div>
+<div class="v3-metric"><b id="v3Workers">—</b><span>Adaptive CPU workers</span></div><p class="small" id="v3System">1080p native · 24 fps · existing shot cache</p>
+<div class="line"><span>Windows sign-in auto-start</span><b id="v3BootState">Off</b></div>
+<button class="soft" id="v3Boot">Enable startup</button><p class="small">Only resumes Shorts when previously started and both connections check successfully. Stop cancels resume. No GPU speed guarantee.</p>
+<div class="paneltop"><h3>Public chart signals</h3><button class="soft" id="v3TrendRefresh">Refresh</button></div><div id="v3TrendRows" class="v2-summary"></div><p class="small">General YouTube category chart, not a Shorts trend feed. Existing API quota applies.</p><a href="https://developers.google.com/youtube/v3/docs/videos/list" target="_blank" rel="noopener">Data API documentation ↗</a>
+</article>
+<article class="panel roomy"><div class="paneltop"><h3>Long video · Landscape</h3><a href="/Your-Emotion-Manual-BN.html#landscape-v3" target="_blank">ⓘ</a></div>
+<div class="v3-landscape"><span>1920 × 1080</span><i>16:9 · 24 fps</i></div>
+<p class="small">Generate a fresh anthology of distinct animated stories, with native landscape compositions. Local MP4 export only. Your current Shorts schedule is not changed.</p>
+<form id="v3LongForm"><label class="v2-field">New stories<select id="v3LongCount"><option value="4">4 stories</option><option value="6">6 stories</option><option value="8">8 stories</option></select></label>
+<label class="v2-field">Category<select id="v3LongMode"><option value="alternate">Alternate country + mother</option><option value="mother">Emotional stories</option><option value="country">Country explainers</option></select></label><button type="submit" class="primary" id="v3LongNew">Generate new landscape video</button></form>
+<div class="v2-summary" id="v3LongState"></div><div class="v2-line"><button class="soft" id="v3LongResume">Resume export</button><button class="soft" id="v3LongStop">Stop at checkpoint</button></div><p class="small" id="v3LongFile"></p>
+</article>
+<article class="panel roomy"><div class="paneltop"><h3>Monetization tracker</h3><a href="https://studio.youtube.com/" target="_blank" rel="noopener">Studio Earn ↗</a></div><div id="v3EarnBars"></div>
+<p class="small" id="v3EarnNote">Copy eligible values from the Earn tab. Analytics totals are not equivalent.</p>
+<form id="v3EarnForm"><label class="v2-field">Subscribers<input id="v3Subs" type="number" min="0" step="1" placeholder="From Earn"></label><label class="v2-field">Qualified public watch hours (365 days)<input id="v3Hours" type="number" min="0" step="1" placeholder="From Earn"></label><label class="v2-field">Qualified public Shorts views (90 days)<input id="v3Views" type="number" min="0" step="1" placeholder="From Earn"></label><button class="primary" type="submit">Save Earn snapshot</button></form>
+<p class="small">Ad-revenue targets: 1,000 subscribers and one viewing threshold. Eligibility and review decided by YouTube.</p><a href="https://support.google.com/youtube/answer/72851" target="_blank" rel="noopener">Official YPP eligibility ↗</a>
+</article>
+</div>
+<article class="panel roomy"><div class="paneltop"><div><h3>Asset rights register</h3><p class="small">Local file fingerprints, documented license notes and new Foley provenance. Not a Content ID scan.</p></div><button class="soft" id="v3RightsRefresh">Inspect local assets</button></div>
+<div class="v2-summary" id="v3RightsAudit"></div><div class="table-scroll"><table><thead><tr><th>Asset</th><th>SHA-256</th><th>License / evidence note</th><th>Status</th></tr></thead><tbody id="v3RightsRows"></tbody></table></div>
+<p class="small">Check each asset's commercial-use license. Save a note only if you have rights. YouTube Studio Checks may identify claims independently.</p><a href="https://support.google.com/youtube/answer/6013276" target="_blank" rel="noopener">YouTube copyright claims ↗</a></article>
+<article class="panel roomy"><div class="paneltop"><div><h3>Channel workspaces</h3><p class="small">For another channel, set up a separate clean checkout.</p></div><a href="/Your-Emotion-Manual-BN.html#profiles-v3" target="_blank">ⓘ</a></div><div id="v3Profiles" class="v2-summary"></div>
+<form id="v3ProfileForm" hidden style="display:none"><input id="v3ChannelTitle"><input id="v3Handle"><input id="v3Share" type="checkbox"><button id="v3CreateProfile" type="submit"></button></form><p>To add a different YouTube channel, extract a new copy of this release into a separate folder and run Setup. Each installation keeps its own connection and queue.</p><p class="small">Sign in, grant the YouTube scopes, and check the exact selected channel from its own dashboard. No prior account credentials are copied. Manage one production worker at a time on low-memory PCs.</p></article>
+</section>
+
+<section class="view" id="optimizer" hidden>
+<div class="v2-top"><div><h2>PC Optimizer</h2><p class="small">Native 1080p · CPU-based 3D · lightweight production</p></div><a class="soft" href="/Your-Emotion-Manual-BN.html#pc-v4" target="_blank" rel="noopener">বাংলা গাইড ↗</a></div>
+<div class="v2-grid">
+<article class="panel roomy"><div class="paneltop"><h3>Hardware &amp; performance</h3><a href="/Your-Emotion-Manual-BN.html#pc-v4" target="_blank" aria-label="Hardware help">ⓘ</a></div>
+<div class="v3-metric"><b id="v4Workers">—</b><span>Recommended render workers</span></div>
+<div class="line"><span>Logical CPU threads</span><b id="v4CPU">—</b></div>
+<div class="line"><span>Available RAM</span><b id="v4RAM">—</b></div>
+<div class="line"><span>Project drive free</span><b id="v4Disk">—</b></div>
+<div class="line"><span>Last measured production speed</span><b id="v4Speed">—</b></div>
+<p class="small" id="v4Render">Waiting for first V4 render.</p>
+<p class="small">Full HD quality and 24 fps remain fixed. No dedicated GPU or Blender render required. Actual live speed and ETA remain in Overview.</p></article>
+<article class="panel roomy"><div class="paneltop"><h3>Smart production settings</h3><a href="/Your-Emotion-Manual-BN.html#pc-v4" target="_blank" aria-label="PC settings help">ⓘ</a></div>
+<form id="v4Form">
+<label class="v2-toggle"><input type="checkbox" id="v4Smart"> Optimized 3D renderer for new stories</label>
+<label class="v2-toggle"><input type="checkbox" id="v4Director"> Dynamic director &amp; varied characters</label>
+<label class="v2-toggle"><input type="checkbox" id="v4Preview"> Test each shot at 270p before full render</label>
+<label class="v2-toggle"><input type="checkbox" id="v4Thumb"> Suggest a local thumbnail frame</label>
+<label class="v2-toggle"><input type="checkbox" id="v4Retention"> Learn from cached audience retention</label>
+<label class="v2-toggle"><input type="checkbox" id="v4Friendly"> Keep Windows responsive (lower priority)</label>
+<label class="v2-field">Maximum parallel render workers<select id="v4Cap"><option value="1">1 · Quiet</option><option value="2">2 · Low load</option><option value="3">3 · Recommended</option><option value="4">4</option><option value="5">5</option><option value="6">6 · High load</option></select></label>
+<label class="v2-field">Free RAM reserve<select id="v4Reserve"><option value="1">1 GiB</option><option value="2">2 GiB · Recommended</option><option value="3">3 GiB</option><option value="4">4 GiB</option></select></label>
+<div class="formbar"><button class="primary" type="submit">Save settings</button><span class="small">Renderer is pinned when a new script is accepted.</span></div></form>
+</article>
+<article class="panel roomy"><h3>Pre-render checks &amp; thumbnail</h3>
+<div class="line"><span>Latest scene test</span><b id="v4PreviewState">—</b></div><p class="small" id="v4PreviewDetail"></p>
+<div class="line"><span>Suggested frame timestamp</span><b id="v4ThumbTime">—</b></div><p class="small" id="v4ThumbPath"></p>
+<p class="small">The test detects missing or flat frames, not artistic quality. Thumbnail is a local JPEG suggestion only; the scheduled Short is not modified.</p></article>
+<article class="panel roomy"><h3>Safe storage cleanup</h3>
+<p class="small">Only stale intermediate shot files from confirmed completed uploads are eligible. Unknown files, active work, scripts, audio and credentials are kept.</p>
+<div class="line"><span>Latest cleanup</span><b id="v4Clean">—</b></div>
+<div class="formbar"><button class="soft" id="v4CleanButton">Clean verified caches</button><span class="small">Stop production first. Aged caches also checked once per day while running.</span></div>
+</article>
+<article class="panel roomy"><h3>Audience retention learning</h3>
+<div id="v4RetentionRows" class="v2-summary"></div>
+<p class="small">In Analytics, open individual public video reports for the latest 28 days. At least three videos of the same story type with valid coverage are required before the director uses a signal. No additional API calls.</p></article>
+</div></section>
+</main><div id="toast" role="status" hidden></div><dialog id="localPlayer" aria-labelledby="playerTitle"><div class="player-head"><div><h3 id="playerTitle">Local video</h3><p class="small" id="playerMeta"></p></div><button class="soft" id="playerClose" type="button" aria-label="Close video player">Close</button></div><div class="player-screen"><video id="localVideo" controls playsinline preload="metadata"></video><p id="playerStatus" role="status" aria-live="polite"></p></div><div class="player-foot"><span class="small">Saved local MP4 · No new rendering or upload</span><button class="soft" id="nativePlayer" type="button">Open in Windows player</button></div></dialog>
+<script src="/studio.js"></script><script src="/live-studio.js"></script><script src="/insights.js"></script><script src="/intelligent.js"></script><script src="/production.js"></script><script src="/adaptive.js"></script>
+</body></html>

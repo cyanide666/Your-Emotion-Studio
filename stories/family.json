@@ -1,0 +1,45 @@
+{
+  "title": "Dad's Old Boots",
+  "lines": [
+    {
+      "speaker": "narrator",
+      "action": "torn_boot",
+      "text": "Leo saw the tape on Dad's boots."
+    },
+    {
+      "speaker": "adult_man",
+      "action": "say_adult_man",
+      "text": "Dad, why do you still wear those boots?"
+    },
+    {
+      "speaker": "adult_woman",
+      "action": "say_adult_woman",
+      "text": "He spent the money on our shoes."
+    },
+    {
+      "speaker": "elderly_man",
+      "action": "say_elderly_man",
+      "text": "You both needed warm shoes that winter."
+    },
+    {
+      "speaker": "elderly_woman",
+      "action": "say_elderly_woman",
+      "text": "Now we have a gift for you."
+    },
+    {
+      "speaker": "narrator",
+      "action": "gift_box",
+      "text": "Dad opened the box and saw new boots."
+    },
+    {
+      "speaker": "elderly_man",
+      "action": "say_elderly_man",
+      "text": "How did you know my size?"
+    },
+    {
+      "speaker": "adult_man",
+      "action": "say_adult_man",
+      "text": "Dad, I used to play in your boots."
+    }
+  ]
+}
